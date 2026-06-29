@@ -166,15 +166,18 @@ export function useUsers() {
 
   const addUser = async (userData) => {
     // The UI handles its own loading state for the form via React Hook Form
-    const newUserData = await userService.createUser(userData);
+    await userService.createUser(userData);
     
     // Transform incoming new user data to match our UI shape
-    const nameParts = newUserData.name ? newUserData.name.split(' ') : [];
     let firstName = userData.firstName;
     let lastName = userData.lastName;
     let email = userData.email;
     let department = userData.department;
-    let id = newUserData.id || Date.now(); // JSONPlaceholder always returns id: 11, so we'll use Date.now() if we want it strictly unique visually, or just use what it returns.
+    
+    // Generate an ID that increments by 1 based on current users
+    // JSONPlaceholder always returns id: 11, so we calculate our own to keep them unique.
+    const maxId = users.length > 0 ? Math.max(...users.map(u => parseInt(u.id, 10) || 0)) : 0;
+    let id = maxId + 1;
 
     const transformedNewUser = {
       id,

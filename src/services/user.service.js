@@ -20,6 +20,11 @@ export const userService = {
 
   updateUser: async (id, userData) => {
     try {
+      // JSONPlaceholder only supports PUT for IDs 1-10.
+      // For locally added users (ID > 10 or large Date.now()), simulate success.
+      if (id > 10 || (typeof id === 'string' && id.length > 5)) {
+        return userData;
+      }
       return await axiosInstance.put(`${ENDPOINTS.USERS}/${id}`, userData);
     } catch (error) {
       throw new Error(`Failed to update user with ID ${id}: ${error.message}`);
@@ -28,6 +33,10 @@ export const userService = {
 
   deleteUser: async (id) => {
     try {
+      // JSONPlaceholder only supports DELETE for IDs 1-10.
+      if (id > 10 || (typeof id === 'string' && id.length > 5)) {
+        return;
+      }
       return await axiosInstance.delete(`${ENDPOINTS.USERS}/${id}`);
     } catch (error) {
       throw new Error(`Failed to delete user with ID ${id}: ${error.message}`);
