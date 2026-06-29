@@ -1,16 +1,66 @@
-# React + Vite
+# User Management System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern React-based application for managing user data, built with Vite and Tailwind CSS.
 
-Currently, two official plugins are available:
+## 🚀 Technologies Used
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Framework**: [React](https://react.dev/) (v19)
+- **Build Tool**: [Vite](https://vitejs.dev/)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+- **Routing**: [React Router](https://reactrouter.com/)
+- **State & Forms**: [React Hook Form](https://react-hook-form.com/)
+- **API Client**: [Axios](https://axios-http.com/)
+- **Icons & UI**: [React Icons](https://react-icons.github.io/react-icons/), [React Toastify](https://fkhadra.github.io/react-toastify/)
 
-## React Compiler
+## 📁 Project Structure
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The project follows a modular structure based on features and responsibilities:
 
-## Expanding the ESLint configuration
+- `/src/components`: Reusable UI components (Buttons, Tables, Modals, Forms)
+- `/src/pages`: Top-level routing components (like the Dashboard)
+- `/src/services`: API service layers for interacting with backend endpoints
+- `/src/hooks`: Custom React hooks for logic and state management
+- `/src/constants`: Application-wide constants
+- `/src/api`: Axios instance and interceptor configuration
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🛠️ Getting Started
+
+### Prerequisites
+
+Make sure you have Node.js installed on your machine.
+
+### Installation
+
+1. Clone the repository and navigate to the project directory.
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+### Running the App
+
+Start the development server:
+```bash
+npm run dev
+```
+
+The application will be available at `http://localhost:5173`.
+
+### Building for Production
+
+To create an optimized production build:
+```bash
+npm run build
+```
+
+To preview the production build locally:
+```bash
+npm run preview
+```
+
+## 📝 Scripts
+
+- `npm run dev`: Starts the Vite development server
+- `npm run build`: Builds the app for production
+- `npm run lint`: Runs ESLint to check for code quality issues
+- `npm run preview`: Locally previews the production build
